@@ -1,0 +1,13 @@
+# This machine has core.autocrlf=true, and Git's heuristic reads a PDF as text
+# (they are mostly ASCII), so on checkout it would rewrite the CV's line endings
+# and corrupt the file. Pin every binary so nothing touches its bytes.
+* text=auto
+
+*.pdf   -text
+*.png   -text
+*.jpg   -text
+*.jpeg  -text
+*.gif   -text
+*.ico   -text
+*.woff  -text
+*.woff2 -text

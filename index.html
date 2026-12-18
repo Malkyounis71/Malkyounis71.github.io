@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Malk Younis — AI & Automation Engineer</title>
+<meta name="description" content="AI Engineer shipping systems that run in production: a multi-tenant EMR carrying 36 US clinics, a document-AI credentialing platform, computer vision on a factory floor, and the migration behind 1.4M clinical records." />
+<meta name="theme-color" content="#0B0F14" />
+
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Malk Younis — AI & Automation Engineer" />
+<meta property="og:description" content="I turn business problems into AI systems that save money, time and effort: EMR platforms, document AI, patient outreach, factory-floor computer vision and large-scale data migration." />
+<!-- og:image must be absolute: a relative path is ignored by every scraper. -->
+<meta property="og:url" content="https://malkyounis71.github.io/" />
+<meta property="og:image" content="https://malkyounis71.github.io/assets/img/me.jpg" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/style.css" />
+<script>
+  // applied before paint so the page never flashes the wrong theme
+  (function () {
+    try {
+      var t = localStorage.getItem("theme");
+      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  })();
+</script>
+<script src="assets/js/main.js" defer></script>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ───────────────────────────────── nav ───────────────────────────────── -->
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="#top">Malk Younis<span>AI &amp; Automation Engineer</span></a>
+
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#gallery">In the field</a>
+      <a href="#skills">Skills</a>
+      <a href="#open-source">Open source</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="nav-tools">
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.6M12 18.8v2.6M2.6 12h2.6M18.8 12h2.6M5.3 5.3l1.9 1.9M16.8 16.8l1.9 1.9M18.7 5.3l-1.9 1.9M7.2 16.8l-1.9 1.9"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2Z"/></svg>
+      </button>
+      <a class="btn btn-primary nav-cv" href="Malk-Younis-CV.pdf" download>Download CV</a>
+      <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <a href="#about">About</a>
+    <a href="#work">Work</a>
+    <a href="#gallery">In the field</a>
+    <a href="#skills">Skills</a>
+    <a href="#open-source">Open source</a>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+    <a href="Malk-Younis-CV.pdf" download>Download CV</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ───────────────────────────────── hero ───────────────────────────────── -->
+<section class="hero" id="top">
+  <div class="container">
+    <p class="kicker">AI &amp; Automation Engineer in Cairo &mdash; healthcare platforms for the United States, and computer vision for the factory floor.</p>
+    <h1 data-reveal>I build AI systems that run in the real world, every day.</h1>
+
+    <div class="hero-row">
+      <p class="lead"><strong>I turn business problems into AI systems that save money, time and the
+        hours people lose doing work a machine should be doing.</strong> Three and a half years of it
+        &mdash; models watching a live production line, image-editing APIs in Sofia, and for the last
+        year two healthcare platforms in production: a multi-tenant EMR carrying 36 clinics, and a
+        credentialing system that reads regulatory paperwork by machine.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#work">See my work</a>
+        <a class="btn btn-outline" href="#contact">Let&rsquo;s talk</a>
+      </div>
+    </div>
+
+    <figure class="stage-frame hero-figure">
+      <svg viewBox="0 0 900 420" role="img" aria-labelledby="hero-svg-t" class="diagram" id="hero-diagram">
+        <title id="hero-svg-t">A clinical note begins as dictation and documents, passes through four AI stages, and is checked by a clinician before it reaches the chart.</title>
+
+        <!-- inputs -->
+        <g class="d-inputs">
+          <g class="d-node" data-in="0"><rect x="18" y="40"  width="186" height="52" rx="10"/><text x="111" y="71">Dictated visit</text></g>
+          <g class="d-node" data-in="1"><rect x="18" y="116" width="186" height="52" rx="10"/><text x="111" y="147">Scanned documents</text></g>
+          <g class="d-node" data-in="2"><rect x="18" y="192" width="186" height="52" rx="10"/><text x="111" y="223">Legacy EMR data</text></g>
+          <g class="d-node" data-in="3"><rect x="18" y="268" width="186" height="52" rx="10"/><text x="111" y="299">Registry lookups</text></g>
+        </g>
+
+        <!-- wires in -->
+        <g class="d-wires">
+          <path class="d-wire" d="M204 66  C 270 66, 280 180, 330 180"/>
+          <path class="d-wire" d="M204 142 C 270 142, 280 190, 330 190"/>
+          <path class="d-wire" d="M204 218 C 270 218, 280 210, 330 210"/>
+          <path class="d-wire" d="M204 294 C 270 294, 280 220, 330 220"/>
+        </g>
+
+        <!-- core -->
+        <g class="d-core">
+          <rect x="330" y="86" width="240" height="228" rx="16"/>
+          <text class="d-core-title" x="450" y="118">AI pipeline</text>
+          <g class="d-stage" data-stage="0"><rect x="350" y="136" width="200" height="36" rx="8"/><text x="450" y="159">Understand the input</text></g>
+          <g class="d-stage" data-stage="1"><rect x="350" y="180" width="200" height="36" rx="8"/><text x="450" y="203">Retrieve the knowledge</text></g>
+          <g class="d-stage" data-stage="2"><rect x="350" y="224" width="200" height="36" rx="8"/><text x="450" y="247">Generate under a schema</text></g>
+          <g class="d-stage" data-stage="3"><rect x="350" y="268" width="200" height="36" rx="8"/><text x="450" y="291">A human signs it</text></g>
+        </g>
+
+        <!-- wires out -->
+        <g class="d-wires">
+          <path class="d-wire" d="M570 160 C 630 160, 640 66,  696 66"/>
+          <path class="d-wire" d="M570 185 C 630 185, 640 142, 696 142"/>
+          <path class="d-wire" d="M570 215 C 630 215, 640 218, 696 218"/>
+          <path class="d-wire" d="M570 240 C 630 240, 640 294, 696 294"/>
+        </g>
+
+        <!-- outputs -->
+        <g class="d-outputs">
+          <g class="d-node" data-out="0"><rect x="696" y="40"  width="186" height="52" rx="10"/><text x="789" y="71">Structured SOAP note</text></g>
+          <g class="d-node" data-out="1"><rect x="696" y="116" width="186" height="52" rx="10"/><text x="789" y="147">Verified provider file</text></g>
+          <g class="d-node" data-out="2"><rect x="696" y="192" width="186" height="52" rx="10"/><text x="789" y="223">Clean patient chart</text></g>
+          <g class="d-node" data-out="3"><rect x="696" y="268" width="186" height="52" rx="10"/><text x="789" y="299">Analytics the manager reads</text></g>
+        </g>
+
+        <g class="d-pulses" id="hero-pulses"></g>
+      </svg>
+      <figcaption>A drawing of pipelines that are running today &mdash; not a screenshot. Real screens are further
+        down, under <a href="#gallery">In the field</a>. Nothing clinical reaches a chart without a person signing it.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ───────────────────────────────── stats ───────────────────────────────── -->
+<section class="stats" aria-label="At a glance">
+  <div class="container stats-grid">
+    <div class="stat"><span class="stat-n" data-count="3.5" data-suffix="+" data-decimals="1">3.5+</span><span class="stat-l">years building AI systems</span></div>
+    <div class="stat"><span class="stat-n" data-count="36">36</span><span class="stat-l">clinics live on the EMR</span></div>
+    <div class="stat"><span class="stat-n" data-count="1.4" data-suffix="M+" data-decimals="1">1.4M+</span><span class="stat-l">clinical records migrated</span></div>
+    <div class="stat"><span class="stat-n" data-count="42">42</span><span class="stat-l">analytics reports shipped</span></div>
+    <div class="stat"><span class="stat-n" data-count="355">355</span><span class="stat-l">database migrations authored</span></div>
+  </div>
+</section>
+
+<!-- ───────────────────────────────── about ───────────────────────────────── -->
+<section class="section" id="about">
+  <div class="container about-grid">
+    <figure class="about-photo">
+      <img src="assets/img/me.jpg" alt="Malk Younis" width="900" height="900" />
+    </figure>
+
+    <div class="about-text">
+      <h2 data-reveal>About me</h2>
+
+      <p class="section-lede">I am an AI &amp; Automation Engineer based in Cairo. I take a business
+        problem &mdash; a cost, a delay, a job somebody is doing by hand four hundred times a day
+        &mdash; and turn it into a system that removes it. What I care about is the distance between a
+        model that works in a notebook and one that people depend on at eight in the morning.</p>
+
+      <p>That has meant very different rooms. A factory floor in Egypt, where a camera watches chairs
+        come off the line and a wrong call costs a real unit. An image-editing API in Sofia, where the
+        edge cases are what the tests are for. And now a US physical-therapy group, where a front desk
+        opens the software I work on and does not get to wait while I debug it.</p>
+
+      <p>The work I am proudest of is the unglamorous half: a legacy database with 1.4&nbsp;million
+        visits and no foreign keys turned into a schema that can prove what it holds, and the
+        messages that go out to patients afterwards arriving at the right hour, in the right
+        timezone, through a channel the patient agreed to.</p>
+
+      <p>I write the data layer, the services, the model and the screen &mdash; not because I want to do
+        everything, but because in systems this size the bugs live in the seams between them.</p>
+
+      <ul class="about-facts">
+        <li><span>Now</span><strong>AI Engineer, COB Solution &mdash; US healthcare, remote on US hours</strong></li>
+        <li><span>Before</span><strong>AI Engineer &amp; Vice Lead, Mobica &mdash; IATS-Workforce Egypt (USAID)</strong></li>
+        <li><span>Earlier</span><strong>AI Engineer, PixelFreeApi &mdash; Sofia, Bulgaria</strong></li>
+        <li><span>Education</span><strong>B.Sc. Computers and Artificial Intelligence, Benha University</strong></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────────────── work ───────────────────────────────── -->
+<section class="section" id="work">
+  <div class="container">
+    <h2 data-reveal>Selected work</h2>
+
+    <!-- ── story 1 : EMR ── -->
+    <article class="story">
+      <div class="story-text">
+        <p class="story-index">COB Solution &middot; in production</p>
+        <h3>EMR Platform</h3>
+        <p class="story-lede">A <strong>multi-tenant</strong> electronic medical record. Its anchor client is
+          <strong>PT of the City</strong>, a US physical-therapy group of 36 clinics &mdash; all 36 now live on it
+          and running their day in it &mdash; and it carries other client organisations on the same platform,
+          each sealed off in its own tenant.</p>
+
+        <div class="step" data-step="0">
+          <h4>The problem</h4>
+          <p>The practice ran on a legacy EMR holding 1.46M visits and 1.41M clinical notes behind
+            <strong>zero foreign keys</strong>. Every relationship was a convention propped up by application
+            code, and thousands of orphan rows had collected behind that convention. Nobody could prove what
+            the data said, and the money layer could not be reconciled at all.</p>
+        </div>
+
+        <div class="step" data-step="1">
+          <h4>What I built</h4>
+          <p>A purpose-built PostgreSQL schema, a Snowflake&nbsp;&rarr;&nbsp;PostgreSQL ETL across 19 source
+            tables, and a record-linkage layer that matched imported notes back to the visits they belonged to.
+            Tenancy runs through the whole schema: composite foreign keys that carry <code>org_id</code> in the
+            key itself, so a row belonging to two different clients is not something the database can represent.</p>
+          <p>On top of it, the modules a practice actually runs its day in &mdash; scheduling and the calendar
+            grid, patient charts and clinical notes, an AI documentation pipeline on Gemini/Vertex&nbsp;AI, a
+            tool-calling clinical assistant, local speech-to-text dictation, intake and document OCR, billing and
+            claims, authorisations, a 42-report medallion analytics warehouse, monthly <strong>targets</strong>
+            with planning and achievement tracking, <strong>contact support</strong> &mdash; a ticketing system
+            with a five-column help-desk board, assignment, priority and internal notes &mdash; role-based access
+            control, a HIPAA audit trail, a shipped Help Center, and the React&nbsp;19 front end over all of it.</p>
+          <p class="stack">PostgreSQL &middot; FastAPI &middot; asyncpg &middot; Celery &middot; Redis &middot; Snowflake &middot; Vertex AI &middot; faster-whisper &middot; React 19 &middot; Docker</p>
+        </div>
+
+        <div class="step" data-step="2">
+          <h4>Reaching the patient</h4>
+          <p>The <strong>outreach service</strong>: the appointment reminders, booking confirmations,
+            reschedule and cancellation notices, no-show follow-ups, intake invitations, balance reminders,
+            receipts and discharge messages a practice sends by SMS and email &mdash; eighteen message types in
+            all, each one a switch the platform turns on per organisation.</p>
+          <p>A worker ticks every few minutes and sends each clinic&rsquo;s reminders at <em>its</em> lead time,
+            resolved in <em>its</em> own timezone, because the hour in the message is the hour on the clock at
+            the door the patient will walk through. An optional second reminder follows closer to the visit.
+            The text carries a private one-tap link rather than &ldquo;reply CONFIRM&rdquo; &mdash; nothing receives
+            SMS replies, so a patient who did what the old text asked was never recorded as confirmed.</p>
+          <p>Every organisation sends from its own AWS number and its own verified email domain, never the
+            platform&rsquo;s; the message text is editable per client; opt-outs and STOP replies are honoured at
+            the transport, so a tenth caller cannot add a tenth hole.</p>
+          <p class="stack">AWS End User Messaging &middot; Amazon SES &middot; Celery beat &middot; PostgreSQL &middot; feature flags</p>
+        </div>
+
+        <div class="step" data-step="3">
+          <h4>What changed</h4>
+          <ul class="impact">
+            <li><span class="impact-n">36</span><span>clinics live, with 88 payers and 1,149 staff accounts carried into the go-live database</span></li>
+            <li><span class="impact-n">96%</span><span>of 1.41M imported notes linked to their visit &mdash; and every record that could not be linked documented with the reason</span></li>
+            <li><span class="impact-n">291</span><span>foreign keys where there had been none, with composite keys that make a cross-tenant row unrepresentable</span></li>
+            <li><span class="impact-n">$1.87M</span><span>of patient responsibility reconciled to the cent against the source system</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="story-stage">
+        <figure class="stage-frame stage" data-stage-for="emr" data-step="0">
+          <svg viewBox="0 0 440 524" class="diagram" role="img" aria-label="Loose legacy records are linked into a structured schema, and that schema then drives the messages the practice sends its patients.">
+            <g class="s-legacy">
+              <rect x="22" y="34"  width="112" height="22" rx="5"/>
+              <rect x="22" y="64"  width="112" height="22" rx="5"/>
+              <rect x="22" y="94"  width="112" height="22" rx="5"/>
+              <rect x="22" y="124" width="112" height="22" rx="5"/>
+              <rect x="22" y="154" width="112" height="22" rx="5"/>
+              <rect x="22" y="184" width="112" height="22" rx="5"/>
+              <rect x="22" y="214" width="112" height="22" rx="5"/>
+              <rect x="22" y="244" width="112" height="22" rx="5"/>
+            </g>
+            <text class="s-label" x="78" y="292">legacy rows</text>
+
+            <g class="s-links">
+              <path d="M134 45  C 190 45,  200 90,  274 90"/>
+              <path d="M134 75  C 190 75,  200 116, 274 116"/>
+              <path d="M134 105 C 190 105, 200 142, 274 142"/>
+              <path d="M134 135 C 190 135, 200 168, 274 168"/>
+              <path d="M134 165 C 190 165, 200 194, 274 194"/>
+              <path d="M134 195 C 190 195, 200 220, 274 220"/>
+              <path d="M134 225 C 190 225, 200 246, 274 246"/>
+              <path d="M134 255 C 190 255, 200 272, 274 272"/>
+            </g>
+
+            <g class="s-table">
+              <rect x="274" y="70" width="128" height="216" rx="10"/>
+              <line x1="274" y1="97"  x2="402" y2="97"/>
+              <line x1="274" y1="124" x2="402" y2="124"/>
+              <line x1="274" y1="151" x2="402" y2="151"/>
+              <line x1="274" y1="178" x2="402" y2="178"/>
+              <line x1="274" y1="205" x2="402" y2="205"/>
+              <line x1="274" y1="232" x2="402" y2="232"/>
+              <line x1="274" y1="259" x2="402" y2="259"/>
+              <line class="s-col" x1="316" y1="70" x2="316" y2="286"/>
+            </g>
+            <text class="s-label" x="338" y="306">pt_doc_v2</text>
+            <text class="s-badge" x="338" y="54">291 FK</text>
+
+            <g class="s-out">
+              <path class="s-out-spine" d="M338 318 L338 356"/>
+              <g class="s-pill" data-p="0">
+                <rect x="30" y="356" width="380" height="42" rx="13"/>
+                <text x="220" y="378">reminder, at the clinic&#8217;s own hour</text>
+              </g>
+              <g class="s-pill" data-p="1">
+                <rect x="30" y="410" width="380" height="42" rx="13"/>
+                <text x="220" y="432">a one-tap link confirms the visit</text>
+              </g>
+              <g class="s-pill" data-p="2">
+                <rect x="30" y="464" width="380" height="42" rx="13"/>
+                <text x="220" y="486">receipt &#183; intake &#183; discharge</text>
+              </g>
+            </g>
+          </svg>
+        </figure>
+      </div>
+    </article>
+
+    <!-- ── story 2 : Credential Pro ── -->
+    <article class="story">
+      <div class="story-text">
+        <p class="story-index">COB Solution &middot; in production</p>
+        <h3>Credential Pro</h3>
+        <p class="story-lede">Provider credentialing and payer enrollment for US healthcare groups, with the
+          regulatory paperwork read by machine instead of by eye.</p>
+
+        <div class="step" data-step="0">
+          <h4>The problem</h4>
+          <p>Credentialing one provider means reading IRS letters, signed W-9s, certificates of incorporation,
+            state licenses and malpractice certificates line by line &mdash; then re-checking every claim on them
+            against state and federal registries by hand, and retyping the same demographics onto every payer&rsquo;s
+            application packet.</p>
+        </div>
+
+        <div class="step" data-step="1">
+          <h4>What I built</h4>
+          <p>A document-AI service with <strong>seven parsers</strong>, a vision pipeline that survives scans and
+            phone photographs (contrast enhancement, four-way rotation search, a native-text-first fallback chain),
+            pixel-level checkbox detection for W-9 tax classes, and extraction logic built to survive real OCR
+            noise. Around it: fuzzy reconciliation between what a provider typed and what their documents say,
+            five external registries behind one console, a streaming verification run, and PDF enrollment-form
+            auto-fill.</p>
+          <p class="stack">PaddleOCR &middot; EasyOCR &middot; OpenCV &middot; PyMuPDF &middot; FastAPI &middot; thefuzz &middot; React &middot; nginx &middot; Docker</p>
+        </div>
+
+        <div class="step" data-step="2">
+          <h4>What changed</h4>
+          <ul class="impact">
+            <li><span class="impact-n">7</span><span>document types parsed automatically, including ACORD and CNA/HPSO malpractice layouts</span></li>
+            <li><span class="impact-n">5</span><span>registries &mdash; NYSED, Workers&rsquo; Comp Board, NPPES, NY Medicaid and USPS &mdash; checked from one screen, each returning a screenshot as evidence</span></li>
+            <li><span class="impact-n">85%</span><span>fuzzy threshold returning a per-field mismatch list, so a reviewer sees <em>which</em> field disagrees rather than a bare fail</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="story-stage">
+        <figure class="stage-frame stage" data-stage-for="cred" data-step="0">
+          <svg viewBox="0 0 440 440" class="diagram" role="img" aria-label="A document scanned, its fields extracted, then checked against registries.">
+            <g class="c-doc">
+              <rect x="96" y="44" width="248" height="316" rx="12"/>
+              <g class="c-lines">
+                <rect x="124" y="80"  width="140" height="10" rx="5"/>
+                <rect x="124" y="104" width="192" height="8" rx="4"/>
+                <rect x="124" y="124" width="168" height="8" rx="4"/>
+                <rect class="c-field" data-f="0" x="124" y="158" width="150" height="14" rx="5"/>
+                <rect x="124" y="184" width="192" height="8" rx="4"/>
+                <rect class="c-field" data-f="1" x="124" y="210" width="118" height="14" rx="5"/>
+                <rect x="124" y="236" width="178" height="8" rx="4"/>
+                <rect class="c-field" data-f="2" x="124" y="262" width="136" height="14" rx="5"/>
+                <rect x="124" y="288" width="192" height="8" rx="4"/>
+                <rect x="124" y="308" width="104" height="8" rx="4"/>
+              </g>
+              <rect class="c-scan" x="96" y="44" width="248" height="4" rx="2"/>
+            </g>
+            <g class="c-checks">
+              <g class="c-check" data-k="0"><circle cx="128" cy="396" r="13"/><path d="M122 396l4.5 4.5 9-9"/></g>
+              <g class="c-check" data-k="1"><circle cx="176" cy="396" r="13"/><path d="M170 396l4.5 4.5 9-9"/></g>
+              <g class="c-check" data-k="2"><circle cx="224" cy="396" r="13"/><path d="M218 396l4.5 4.5 9-9"/></g>
+              <g class="c-check" data-k="3"><circle cx="272" cy="396" r="13"/><path d="M266 396l4.5 4.5 9-9"/></g>
+              <g class="c-check" data-k="4"><circle cx="320" cy="396" r="13"/><path d="M314 396l4.5 4.5 9-9"/></g>
+            </g>
+          </svg>
+        </figure>
+      </div>
+    </article>
+
+    <!-- ── story 3 : Mobica production line ── -->
+    <article class="story">
+      <div class="story-text">
+        <p class="story-index">Mobica &middot; running on the production line</p>
+        <h3>Production-Line Defect Detection</h3>
+        <p class="story-lede">A camera over a furniture assembly line that catches the faults a tired eye
+          misses &mdash; and catches them before the unit is boxed, not after a customer opens it.</p>
+
+        <div class="step" data-step="0">
+          <h4>The problem</h4>
+          <p>Quality control was a person looking at every chair that came off the line. A scratch
+            across a back rest, a stitch coming loose, a cracked leather seam, a bolt that was never
+            fitted &mdash; each one easy to see once, and easy to miss on the four-hundredth unit of a
+            shift. What was missed left the factory, and a unit that comes back costs many times what a
+            unit stopped on the line costs.</p>
+        </div>
+
+        <div class="step" data-step="1">
+          <h4>What I built</h4>
+          <p>A detection model trained on the line&rsquo;s own photographs, inspecting each unit from
+            several angles as it passes. It does not just flag a unit as bad &mdash; it <strong>names
+            the fault</strong>, scores its confidence, and writes the verdict across the top of the
+            frame, so the operator reads a defect count rather than a heat map.</p>
+          <p>Two passes, because two different things go wrong: one model reads upholstery faults on the
+            finished unit, the other checks assembly hardware part by part and marks each piece good,
+            missing or to-be-replaced. I built a label viewer alongside it so the annotations could be
+            checked by eye against what the model had learned.</p>
+          <p class="stack">YOLOv8 &middot; OpenCV &middot; Python &middot; custom label viewer</p>
+        </div>
+
+        <div class="step" data-step="2">
+          <h4>What changed</h4>
+          <ul class="impact">
+            <li><span class="impact-n">6</span><span>named fault classes &mdash; scratched, stitching unravelled, leather cracked, cover loose, part missing, part to replace &mdash; so the line is told <em>what</em> is wrong, not only that something is</span></li>
+            <li><span class="impact-n">2</span><span>inspection passes per unit: upholstery on the finished chair, and assembly hardware scored piece by piece</span></li>
+            <li><span class="impact-n">Live</span><span>running on the production floor, with the verdict printed onto the frame itself so the decision is readable from the line</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="story-stage">
+        <figure class="stage-frame stage" data-stage-for="line" data-step="0">
+          <svg viewBox="0 0 560 420" class="diagram" role="img" aria-label="A camera above a conveyor inspects each unit as it passes and marks the one with a scratch.">
+            <!-- camera -->
+            <g class="l-cam">
+              <line class="l-rig" x1="265" y1="26" x2="265" y2="62"/>
+              <rect class="l-cam-body" x="232" y="62" width="66" height="46" rx="9"/>
+              <circle cx="265" cy="85" r="11"/>
+            </g>
+            <path class="l-cone" d="M242 108 L288 108 L318 286 L212 286 Z"/>
+
+            <!-- units on the belt -->
+            <g class="l-unit" data-u="0">
+              <rect class="l-body" x="72" y="268" width="62" height="50" rx="7"/>
+              <rect class="l-mark" x="84" y="282" width="38" height="6" rx="3"/>
+              <rect class="l-mark" x="84" y="296" width="26" height="6" rx="3"/>
+            </g>
+            <g class="l-unit" data-u="1">
+              <rect class="l-body" x="153" y="268" width="62" height="50" rx="7"/>
+              <rect class="l-mark" x="165" y="282" width="38" height="6" rx="3"/>
+              <rect class="l-mark" x="165" y="296" width="26" height="6" rx="3"/>
+            </g>
+            <g class="l-unit l-unit-bad" data-u="2">
+              <rect class="l-body" x="234" y="268" width="62" height="50" rx="7"/>
+              <rect class="l-mark" x="246" y="296" width="26" height="6" rx="3"/>
+              <path class="l-flaw" d="M246 290 L288 276"/>
+            </g>
+            <g class="l-unit" data-u="3">
+              <rect class="l-body" x="315" y="268" width="62" height="50" rx="7"/>
+              <rect class="l-mark" x="327" y="282" width="38" height="6" rx="3"/>
+              <rect class="l-mark" x="327" y="296" width="26" height="6" rx="3"/>
+            </g>
+            <g class="l-unit" data-u="4">
+              <rect class="l-body" x="396" y="268" width="62" height="50" rx="7"/>
+              <rect class="l-mark" x="408" y="282" width="38" height="6" rx="3"/>
+              <rect class="l-mark" x="408" y="296" width="26" height="6" rx="3"/>
+            </g>
+
+            <!-- belt -->
+            <rect class="l-belt" x="34" y="318" width="492" height="20" rx="10"/>
+            <line class="l-belt-dots" x1="50" y1="328" x2="510" y2="328"/>
+
+            <!-- what the model said -->
+            <g class="l-callout">
+              <path d="M298 276 C 334 270, 352 250, 374 236"/>
+              <text x="382" y="232">chair_scratched 0.81</text>
+            </g>
+            <g class="l-readout">
+              <rect x="34" y="36" width="178" height="34" rx="9"/>
+              <text x="123" y="54">Defects: 1 &mdash; scratched</text>
+            </g>
+          </svg>
+        </figure>
+      </div>
+
+      <div class="story-shots">
+        <h4>Frames off the line</h4>
+        <div class="shots">
+          <button class="shot" type="button" data-src="assets/img/defect-1.png" data-cap="Assembly hardware scored part by part — green for accepted, red for a defect — with the frame's verdict written across the top.">
+            <img src="assets/img/defect-1.png" alt="Chair mechanism with eight detection boxes, green for good and red for defects, headed “Defects: 2”." width="357" height="360" loading="lazy" />
+            <span>Eight parts scored in one frame</span>
+          </button>
+          <button class="shot" type="button" data-src="assets/img/defect-2.png" data-cap="Upholstery faults on a finished seat: unravelling stitching and a loose cover, each with its own confidence score.">
+            <img src="assets/img/defect-2.png" alt="Upholstered seat with boxes labelled stitch unraveling and chair cover is loose." width="342" height="378" loading="lazy" />
+            <span>Stitching and a loose cover</span>
+          </button>
+          <button class="shot" type="button" data-src="assets/img/defect-3.png" data-cap="Three separate scratches found along a single chair back.">
+            <img src="assets/img/defect-3.png" alt="Chair back with three boxes labelled chair scratched." width="346" height="348" loading="lazy" />
+            <span>Three scratches, one back</span>
+          </button>
+          <button class="shot" type="button" data-src="assets/img/defect-4.png" data-cap="Cracked leather on a seat edge, caught before the unit left the line.">
+            <img src="assets/img/defect-4.png" alt="Black leather seat edge with a red box labelled skin cracking." width="278" height="316" loading="lazy" />
+            <span>Cracked leather</span>
+          </button>
+          <button class="shot" type="button" data-src="assets/img/defect-5.png" data-cap="The label viewer I built to check the annotations against what the model saw.">
+            <img src="assets/img/defect-5.png" alt="Label viewer window showing a magenta box labelled stitch unraveling." width="274" height="290" loading="lazy" />
+            <span>Checking the labels by eye</span>
+          </button>
+        </div>
+      </div>
+    </article>
+
+    <!-- ── story 4 : chatbot ── -->
+    <article class="story">
+      <div class="story-text">
+        <p class="story-index">Open source &middot; Python</p>
+        <h3>Customer Care AI Agent</h3>
+        <p class="story-lede">A conversational agent that answers from your own documents, books appointments,
+          and &mdash; the part most bots get wrong &mdash; knows when to stop and fetch a human.</p>
+
+        <div class="step" data-step="0">
+          <h4>The problem</h4>
+          <p>A support bot that cannot admit defeat is worse than no bot at all. The customer repeats
+            themselves, grows angry, and the conversation that most needed a person is the one that never
+            reaches one.</p>
+        </div>
+
+        <div class="step" data-step="1">
+          <h4>What I built</h4>
+          <p>Retrieval-augmented answering over a <strong>Qdrant</strong> vector store with sentence-transformer
+            embeddings; an intent classifier combining TF-IDF and a random forest with a regex pattern layer for
+            context; a dialog manager driving guided appointment-booking flows against an external API; and an
+            escalation handler that transfers to a human on frustration score, repeated failures, or sensitive
+            keywords such as legal, compliance or refund.</p>
+          <p class="stack">FastAPI &middot; Qdrant &middot; sentence-transformers &middot; scikit-learn &middot; Redis &middot; Prometheus &middot; Docker &middot; nginx</p>
+        </div>
+
+        <div class="step" data-step="2">
+          <h4>What it does</h4>
+          <ul class="impact">
+            <li><span class="impact-n">RAG</span><span>answers grounded in a markdown knowledge base rather than in the model&rsquo;s memory</span></li>
+            <li><span class="impact-n">3</span><span>independent escalation triggers, so a frustrated customer is handed over before they have to ask</span></li>
+            <li><span class="impact-n">Prod</span><span>rate limiting, a circuit breaker, caching, structured logging, Prometheus metrics and conversation analytics</span></li>
+          </ul>
+          <a class="btn btn-outline btn-sm" href="https://github.com/Malkyounis71/customer-care-chatbot" target="_blank" rel="noopener">View on GitHub</a>
+        </div>
+      </div>
+
+      <div class="story-stage">
+        <figure class="stage-frame stage" data-stage-for="bot" data-step="0">
+          <svg viewBox="0 0 440 440" class="diagram" role="img" aria-label="A message routed by intent, answered from a knowledge base, or escalated to a human.">
+            <g class="b-msgs">
+              <rect class="b-msg" data-m="0" x="40"  y="46" width="196" height="38" rx="12"/>
+              <rect class="b-msg" data-m="1" x="204" y="98" width="196" height="38" rx="12"/>
+              <rect class="b-msg" data-m="2" x="40"  y="150" width="168" height="38" rx="12"/>
+            </g>
+
+            <g class="b-router">
+              <rect x="128" y="212" width="184" height="46" rx="10"/>
+              <text x="220" y="240">intent router</text>
+            </g>
+            <g class="b-wires">
+              <path d="M170 258 C 170 300, 120 300, 120 332"/>
+              <path d="M220 258 L 220 332"/>
+              <path d="M270 258 C 270 300, 320 300, 320 332"/>
+            </g>
+            <g class="b-leaf" data-leaf="0"><rect x="56" y="332" width="128" height="44" rx="10"/><text x="120" y="359">knowledge</text></g>
+            <g class="b-leaf" data-leaf="1"><rect x="156" y="332" width="128" height="44" rx="10"/><text x="220" y="359">booking</text></g>
+            <g class="b-leaf b-leaf-alert" data-leaf="2"><rect x="256" y="332" width="128" height="44" rx="10"/><text x="320" y="359">human</text></g>
+          </svg>
+        </figure>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ───────────────────────────────── more work ───────────────────────────────── -->
+<section class="section section-tight" id="more">
+  <div class="container">
+    <h2 data-reveal>More work</h2>
+    <div class="rows">
+      <div class="row">
+        <div class="row-a"><strong>Forklift safety system</strong><small>Mobica &mdash; deployed on the factory floor</small></div>
+        <div class="row-b">Real-time detection of a person within three metres of a moving forklift, triggering an alarm before the operator sees them.</div>
+        <div class="row-c">YOLOv8 &middot; depth cameras &middot; OpenCV</div>
+      </div>
+      <div class="row">
+        <div class="row-a"><strong>Smart meeting assistant</strong><small>Mobica</small></div>
+        <div class="row-b">Records a meeting, summarizes and translates the discussion, then assigns the tasks it heard with their deadlines.</div>
+        <div class="row-c">Speech-to-text &middot; NLP &middot; LLM APIs</div>
+      </div>
+      <div class="row">
+        <div class="row-a"><strong>Attendance &amp; safety-gear recognition</strong><small>Mobica</small></div>
+        <div class="row-b">Face recognition for attendance, running alongside detection of workers missing their safety gear through the day.</div>
+        <div class="row-c">Face recognition &middot; CV &middot; Python</div>
+      </div>
+      <div class="row">
+        <div class="row-a"><strong>Churn MLOps pipeline</strong><small>Mobica</small></div>
+        <div class="row-b">Experiments versioned with DVC and reported by CML, so every pull request carries its own evaluation report.</div>
+        <div class="row-c">DVC &middot; CML &middot; GitHub Actions &middot; scikit-learn</div>
+      </div>
+      <div class="row">
+        <div class="row-a"><strong>Image-editing model APIs</strong><small>PixelFreeApi &mdash; Sofia, Bulgaria</small></div>
+        <div class="row-b">Deep-learning models for image editing, served through FastAPI and covered by a full suite of edge-case API tests.</div>
+        <div class="row-c">FastAPI &middot; PyTorch &middot; pytest</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────────────── gallery ───────────────────────────────── -->
+<section class="section" id="gallery">
+  <div class="container">
+    <h2 data-reveal>In the field</h2>
+    <p class="section-lede">Two more systems, photographed where they ran. The production line has its own
+      frames further up, under <a href="#work">Selected work</a>. Click any one to see it larger.</p>
+
+    <div class="shot-group">
+      <h3>Smart meeting assistant <span>Mobica</span></h3>
+      <p>Takes a recording, a YouTube link or an image with text on it, transcribes what it finds, and
+        writes the discussion back as a summary &mdash; in English or in Arabic, chosen before the run.</p>
+      <div class="shots">
+        <button class="shot" type="button" data-src="assets/img/meeting-1.png" data-cap="The summary language is picked before the run — English or Arabic.">
+          <img src="assets/img/meeting-1.png" alt="AI Summary Assistant language settings with English and Arabic in a dropdown." width="421" height="130" loading="lazy" />
+          <span>English or Arabic</span>
+        </button>
+        <button class="shot" type="button" data-src="assets/img/meeting-2.png" data-cap="Three ways in: a YouTube link, an image with text on it, or an uploaded audio file.">
+          <img src="assets/img/meeting-2.png" alt="Input panel offering a YouTube URL, an image upload and an audio file upload." width="421" height="201" loading="lazy" />
+          <span>Three ways to feed it</span>
+        </button>
+        <button class="shot" type="button" data-src="assets/img/meeting-3.png" data-cap="The summary it produced from an uploaded lesson, written out point by point.">
+          <img src="assets/img/meeting-3.png" alt="A generated summary laid out as a numbered list of points." width="421" height="195" loading="lazy" />
+          <span>The summary it wrote</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="shot-group">
+      <h3>Image-editing model APIs <span>PixelFreeApi &middot; Sofia, Bulgaria</span></h3>
+      <p>Segmentation and style transfer served behind FastAPI endpoints: lift the subject out of a
+        photograph, restyle what is behind them, and put the two back together.</p>
+      <div class="shots">
+        <button class="shot" type="button" data-src="assets/img/pixel-1.png" data-cap="The input photograph, before anything is done to it.">
+          <img src="assets/img/pixel-1.png" alt="A portrait photograph against a plain outdoor background." width="421" height="308" loading="lazy" />
+          <span>The input</span>
+        </button>
+        <button class="shot" type="button" data-src="assets/img/pixel-2.png" data-cap="The subject segmented out and placed back over a style-transferred background.">
+          <img src="assets/img/pixel-2.png" alt="The same portrait with the background replaced by a painted townscape." width="421" height="320" loading="lazy" />
+          <span>Background replaced</span>
+        </button>
+        <button class="shot" type="button" data-src="assets/img/pixel-3.png" data-cap="Content image, style image, and the result of transferring one onto the other.">
+          <img src="assets/img/pixel-3.png" alt="Three panels: a photograph, a painting, and the photograph rendered in the painting’s style." width="421" height="150" loading="lazy" />
+          <span>Content, style, result</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────────────── skills ───────────────────────────────── -->
+<section class="section" id="skills">
+  <div class="container">
+    <h2 data-reveal>Skills</h2>
+    <p class="section-lede">Grouped the way I actually use them &mdash; the data underneath, the services over it,
+      the models inside, and the plumbing that carries all three to a real user.</p>
+
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h3>Languages</h3>
+        <ul><li>Python</li><li>SQL</li><li>PL/SQL</li><li>JavaScript</li></ul>
+      </div>
+      <div class="skill-card">
+        <h3>Backend &amp; APIs</h3>
+        <ul><li>FastAPI</li><li>Flask</li><li>REST API design</li><li>asyncpg</li><li>Celery</li><li>Redis</li><li>SSE &amp; WebSockets</li><li>Pydantic</li></ul>
+      </div>
+      <div class="skill-card">
+        <h3>GenAI &amp; LLM engineering</h3>
+        <ul><li>Google Vertex AI (Gemini)</li><li>OpenAI APIs</li><li>Tool-calling agents</li><li>RAG</li><li>Schema-constrained output</li><li>Prompt engineering</li><li>Hugging Face Transformers</li><li>Embeddings &amp; fine-tuning</li><li>Qdrant</li></ul>
+      </div>
+      <div class="skill-card">
+        <h3>Data engineering</h3>
+        <ul><li>ETL pipelines</li><li>Large-scale data migration</li><li>Record linkage</li><li>Fuzzy matching</li><li>Medallion architecture</li><li>Schema design &amp; normalization</li><li>Indexing</li><li>ER modeling</li></ul>
+      </div>
+      <div class="skill-card">
+        <h3>Databases</h3>
+        <ul><li>PostgreSQL</li><li>Snowflake</li><li>MySQL</li><li>Oracle</li><li>SQLite</li><li>MongoDB</li></ul>
+      </div>
+      <div class="skill-card">
+        <h3>Computer vision</h3>
+        <ul><li>YOLOv8</li><li>Object &amp; defect detection</li><li>Face recognition</li><li>Depth cameras</li><li>OpenCV</li><li>PaddleOCR</li><li>EasyOCR</li><li>Tesseract</li><li>DeepLab segmentation</li></ul>
+      </div>
+      <div class="skill-card">
+        <h3>ML &amp; deep learning</h3>
+        <ul><li>Random Forest</li><li>SVM</li><li>KNN</li><li>K-Means</li><li>Naive Bayes</li><li>Decision Trees</li><li>Linear &amp; non-linear regression</li><li>CNN</li><li>RNN / LSTM</li><li>ANN</li></ul>
+      </div>
+      <div class="skill-card">
+        <h3>Speech &amp; NLP</h3>
+        <ul><li>faster-whisper</li><li>Speech-to-text</li><li>Text-to-speech</li><li>Text processing</li><li>Conversational AI</li></ul>
+      </div>
+      <div class="skill-card">
+        <h3>MLOps &amp; tooling</h3>
+        <ul><li>Docker &amp; Compose</li><li>Git</li><li>GitHub Actions</li><li>DVC</li><li>CML</li><li>MLflow</li><li>pytest</li><li>nginx</li></ul>
+      </div>
+      <div class="skill-card">
+        <h3>Messaging &amp; cloud</h3>
+        <ul><li>AWS End User Messaging</li><li>Amazon SES</li><li>boto3</li><li>MinIO / S3</li><li>Google Vertex AI</li><li>Celery beat scheduling</li></ul>
+      </div>
+      <div class="skill-card">
+        <h3>Healthcare domain</h3>
+        <ul><li>EMR / EHR systems</li><li>Provider credentialing</li><li>Payer enrollment</li><li>Primary-source verification</li><li>HIPAA-aligned PHI handling</li><li>RBAC &amp; audit logging</li><li>ICD-10 &amp; CPT</li><li>NPI / NPPES</li></ul>
+      </div>
+      <div class="skill-card">
+        <h3>Analysis &amp; BI</h3>
+        <ul><li>Power BI</li><li>Tableau</li><li>Pandas</li><li>NumPy</li><li>Matplotlib</li><li>Statistical analysis</li><li>Data cleaning</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────────────── open source ───────────────────────────────── -->
+<section class="section" id="open-source">
+  <div class="container">
+    <h2 data-reveal>Open source</h2>
+    <p class="section-lede">Twenty-eight public repositories, from algorithms written from scratch to deployed
+      services. <a href="https://github.com/Malkyounis71" target="_blank" rel="noopener">github.com/Malkyounis71</a></p>
+
+    <div class="repo-grid">
+      <a class="repo" href="https://github.com/Malkyounis71/customer-care-chatbot" target="_blank" rel="noopener">
+        <h3>customer-care-chatbot</h3>
+        <p>RAG agent on Qdrant with intent classification, guided appointment flows and intelligent escalation to a human.</p>
+        <span class="repo-tag">Python &middot; FastAPI &middot; Qdrant</span>
+      </a>
+      <a class="repo" href="https://github.com/Malkyounis71/Portfolio-Projects/tree/master/Machine%20Learning%20Projects" target="_blank" rel="noopener">
+        <h3>ML algorithms from scratch</h3>
+        <p>Eleven classical algorithms implemented in NumPy &mdash; regression, SVM, trees, forests, K-means, a neural network and an LSTM &mdash; written to show the mathematics rather than call a library.</p>
+        <span class="repo-tag">NumPy &middot; Jupyter</span>
+      </a>
+      <a class="repo" href="https://github.com/Malkyounis71/DeepVision-Advanced-Image-Processing-and-Analysis" target="_blank" rel="noopener">
+        <h3>DeepVision</h3>
+        <p>Classical and deep computer vision in one place: classification, YOLO detection, DeepLab segmentation with fine-tuning, denoising, background replacement and stitching.</p>
+        <span class="repo-tag">PyTorch &middot; OpenCV &middot; YOLO</span>
+      </a>
+      <a class="repo" href="https://github.com/Malkyounis71/ML-Exp-with-CML-Tool" target="_blank" rel="noopener">
+        <h3>ML-Exp-with-CML-Tool</h3>
+        <p>Churn detection run as a reproducible MLOps experiment: DVC-versioned data and CML posting the evaluation report straight into the pull request.</p>
+        <span class="repo-tag">DVC &middot; CML &middot; GitHub Actions</span>
+      </a>
+      <a class="repo" href="https://github.com/Malkyounis71/meeting_summary" target="_blank" rel="noopener">
+        <h3>meeting_summary</h3>
+        <p>Meeting assistant that transcribes a discussion, summarizes it and pulls out the tasks that were agreed.</p>
+        <span class="repo-tag">Python &middot; NLP</span>
+      </a>
+      <a class="repo" href="https://github.com/Malkyounis71/Voice-Recognition-and-Translation" target="_blank" rel="noopener">
+        <h3>Voice Recognition &amp; Translation</h3>
+        <p>Two Streamlit apps: text translation, and a voice app that listens, translates and speaks the result back.</p>
+        <span class="repo-tag">Streamlit &middot; Speech &middot; TTS</span>
+      </a>
+      <a class="repo" href="https://github.com/Malkyounis71/LLM-Chatbot-using-Google-Gemini-Pro-with-Streamlit-Python-Gen-AI" target="_blank" rel="noopener">
+        <h3>Gemini Pro chatbot</h3>
+        <p>A conversational interface built on Google&rsquo;s Gemini Pro with a Streamlit front end.</p>
+        <span class="repo-tag">Gemini &middot; Streamlit</span>
+      </a>
+      <a class="repo" href="https://github.com/Malkyounis71/Spam-Emails-Detection" target="_blank" rel="noopener">
+        <h3>Spam email detection</h3>
+        <p>A TensorFlow text classifier separating spam from legitimate mail, end to end from raw corpus to evaluation.</p>
+        <span class="repo-tag">TensorFlow &middot; NLP</span>
+      </a>
+      <a class="repo" href="https://github.com/Malkyounis71/data-scraping-from-wuzzuf" target="_blank" rel="noopener">
+        <h3>Job-market scraping</h3>
+        <p>Scraping and structuring live job listings from Wuzzuf into a dataset worth analysing.</p>
+        <span class="repo-tag">Python &middot; BeautifulSoup</span>
+      </a>
+      <a class="repo" href="https://github.com/Malkyounis71/Portfolio-Projects/tree/master/Data%20Analysis%20With%20SQl" target="_blank" rel="noopener">
+        <h3>SQL analysis portfolio</h3>
+        <p>COVID data exploration, a layoffs dataset cleaned and explored, and a sales analysis carried through to a Power BI dashboard.</p>
+        <span class="repo-tag">SQL &middot; Power BI</span>
+      </a>
+      <a class="repo" href="https://github.com/Malkyounis71?tab=repositories&amp;q=power-bi" target="_blank" rel="noopener">
+        <h3>Power BI dashboards</h3>
+        <p>Seven dashboard projects &mdash; IMDB, Kickstarter, HR attrition, sales, survey data &mdash; including a flat file modelled up into a star schema.</p>
+        <span class="repo-tag">Power BI &middot; DAX &middot; Power Query</span>
+      </a>
+      <a class="repo" href="https://github.com/Malkyounis71/Graduation-project-DL-and-flask-api" target="_blank" rel="noopener">
+        <h3>Skin-health monitoring</h3>
+        <p>Graduation project, graded A+: EfficientNet-B0/B1 models for skin-health analysis from images, served through a Flask API.</p>
+        <span class="repo-tag">EfficientNet &middot; Flask</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────────────── experience ───────────────────────────────── -->
+<section class="section" id="experience">
+  <div class="container">
+    <h2 data-reveal>Experience</h2>
+
+    <ol class="timeline" id="timeline">
+      <li class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-body">
+          <p class="tl-when">01/2026 &mdash; Present &middot; Remote, US time zone</p>
+          <h3>AI Engineer &mdash; COB Solution</h3>
+          <p>Full-stack AI engineer on two production healthcare products: the multi-tenant EMR platform,
+            whose anchor client PT of the City runs all 36 of its clinics on it alongside other client
+            organisations, and Credential Pro. Data migration and schema design, the LLM and computer-vision
+            layers, the patient outreach service, the FastAPI services behind them and the React front ends
+            on top.</p>
+        </div>
+      </li>
+      <li class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-body">
+          <p class="tl-when">07/2024 &mdash; 12/2025 &middot; 6th of October, Egypt</p>
+          <h3>AI Engineer &amp; Vice Lead &mdash; Mobica (IATS-Workforce Egypt, USAID)</h3>
+          <p>Computer vision on the factory floor &mdash; forklift safety, defect detection, attendance and
+            safety-gear recognition &mdash; alongside MLOps pipelines with DVC and CML, Power BI dashboards that
+            cut reporting time by 40%, and conversational assistants on the OpenAI APIs.</p>
+        </div>
+      </li>
+      <li class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-body">
+          <p class="tl-when">08/2023 &mdash; 12/2023 &middot; Sofia, Bulgaria</p>
+          <h3>AI Engineer &mdash; PixelFreeApi</h3>
+          <p>Machine-learning and deep-learning models for image editing, served through FastAPI, with a
+            comprehensive suite of API tests covering the edge cases.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ───────────────────────────────── education ───────────────────────────────── -->
+<section class="section section-tight" id="education">
+  <div class="container">
+    <h2 data-reveal>Education &amp; training</h2>
+    <div class="rows">
+      <div class="row">
+        <div class="row-a"><strong>B.Sc. Computers and Artificial Intelligence</strong><small>Benha University &mdash; Grade: Very Good</small></div>
+        <div class="row-b">Graduation project graded A+: a Flask web application integrating EfficientNet-B0/B1 models for skin-health monitoring through image analysis.</div>
+        <div class="row-c">2019 &ndash; 2023</div>
+      </div>
+      <div class="row">
+        <div class="row-a"><strong>Data Analyst Track</strong><small>Information Technology Institute (ITI)</small></div>
+        <div class="row-b">Smart Village, Egypt.</div>
+        <div class="row-c">10/2022 &ndash; 02/2023</div>
+      </div>
+      <div class="row">
+        <div class="row-a"><strong>Introduction to AI and its Applications</strong><small>6th of October, Egypt</small></div>
+        <div class="row-b"></div>
+        <div class="row-c">08/2023 &ndash; 11/2023</div>
+      </div>
+      <div class="row">
+        <div class="row-a"><strong>HCIA-AI</strong><small>Huawei ICT Academy</small></div>
+        <div class="row-b"></div>
+        <div class="row-c">07/2022 &ndash; 09/2022</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────────────── contact ───────────────────────────────── -->
+<section class="section" id="contact">
+  <div class="container contact-grid">
+    <div>
+      <h2 class="h-big" data-reveal>Got a system that should be smarter? Let&rsquo;s talk.</h2>
+      <p class="section-lede">I am open to AI engineering roles and to work on healthcare, document AI and
+        data-migration problems in particular.</p>
+
+      <form id="contact-form" novalidate>
+        <div class="field">
+          <label for="f-name">Name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" />
+        </div>
+        <div class="field">
+          <label for="f-email">Email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" />
+        </div>
+        <div class="field">
+          <label for="f-msg">Your message</label>
+          <textarea id="f-msg" name="message" placeholder="What are you building?"></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit">Send</button>
+        <p class="form-status" id="form-status" role="status"></p>
+      </form>
+    </div>
+
+    <ul class="channels">
+      <li>
+        <a href="mailto:malkyounes71@gmail.com">
+          <span><strong>Email</strong><small>malkyounes71@gmail.com</small></span>
+          <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.linkedin.com/in/malk-younis-0b43aa210" target="_blank" rel="noopener">
+          <span><strong>LinkedIn</strong><small>malk-younis-0b43aa210</small></span>
+          <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </a>
+      </li>
+      <li>
+        <a href="https://github.com/Malkyounis71" target="_blank" rel="noopener">
+          <span><strong>GitHub</strong><small>Malkyounis71</small></span>
+          <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </a>
+      </li>
+      <li>
+        <a href="Malk-Younis-CV.pdf" download>
+          <span><strong>Download CV</strong><small>PDF &middot; 3 pages</small></span>
+          <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v12M7 12l5 5 5-5M5 20h14"/></svg></span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<!-- ───────────────────────────────── lightbox ───────────────────────────────── -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged screenshot" hidden>
+  <button class="lb-close" id="lb-close" type="button" aria-label="Close">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <figure class="lb-figure">
+    <img id="lb-img" src="" alt="" />
+    <figcaption id="lb-cap"></figcaption>
+  </figure>
+</div>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <p>&copy; <span id="year">2026</span> Malk Younis &middot; Cairo, Egypt</p>
+    <p class="footer-links">
+      <a href="https://github.com/Malkyounis71" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/malk-younis-0b43aa210" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:malkyounes71@gmail.com">Email</a>
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
