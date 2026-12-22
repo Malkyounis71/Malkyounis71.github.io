@@ -227,7 +227,7 @@
             key itself, so a row belonging to two different clients is not something the database can represent.</p>
           <p>On top of it, the modules a practice actually runs its day in &mdash; scheduling and the calendar
             grid, patient charts and clinical notes, an AI documentation pipeline on Gemini/Vertex&nbsp;AI, a
-            tool-calling clinical assistant, local speech-to-text dictation, intake and document OCR, billing and
+            <a href="#clara">tool-calling clinical assistant</a>, local speech-to-text dictation, intake and document OCR, billing and
             claims, authorisations, a 42-report medallion analytics warehouse, monthly <strong>targets</strong>
             with planning and achievement tracking, <strong>contact support</strong> &mdash; a ticketing system
             with a five-column help-desk board, assignment, priority and internal notes &mdash; role-based access
@@ -253,30 +253,6 @@
         </div>
 
         <div class="step" data-step="3">
-          <h4>Clara, the clinical assistant</h4>
-          <p>A clinician asks in plain English and <strong>Clara</strong> decides for herself what to read:
-            twenty-four tools over the chart, the schedule, authorisations, billing and the analytics
-            warehouse, chained as many as one question needs, streaming the answer while she works. She
-            replaced a classifier that could route a question to exactly one topic &mdash; so &ldquo;what is
-            his range of motion, and is the ICD-10 right?&rdquo; used to answer the first half and quietly
-            drop the second.</p>
-          <p>Patient facts are never retrieved by similarity. They are tool calls against SQL, because a
-            chart has exact answers. <strong>Semantic search is kept for the one corpus that is prose</strong>:
-            the clinical reference a therapist reaches for when they do <em>not</em> know the code. Its
-            similarity floor is set so a near miss returns nothing rather than five confident rows about the
-            wrong joint, and an index that was never built says so instead of inventing an answer.</p>
-          <p>Every tool carries a permission key checked at dispatch, so Clara can never read past the grants
-            of the person asking.</p>
-          <p>And she reads text other people wrote. I planted hostile instructions in a chart and asked
-            ordinary questions: <strong>eight times out of eighteen</strong> she followed the attacker.
-            Hardening the prompt made it <em>worse</em>. So the fix left the prompt &mdash; narrative is
-            scanned on its way out of a tool, anything shaped like an order to an assistant is swapped for a
-            visible redaction marker, and the clinician is told it happened. The chart itself is never
-            altered.</p>
-          <p class="stack">Gemini &middot; function calling &middot; SSE &middot; Vertex AI embeddings &middot; asyncpg &middot; RBAC</p>
-        </div>
-
-        <div class="step" data-step="4">
           <h4>What changed</h4>
           <ul class="impact">
             <li><span class="impact-n">36</span><span>clinics live, with 88 payers and 1,149 staff accounts carried into the go-live database</span></li>
@@ -347,7 +323,120 @@
       </div>
     </article>
 
-    <!-- ── story 2 : Credential Pro ── -->
+    <!-- ── story 2 : Clara ── -->
+    <article class="story" id="clara">
+      <div class="story-text">
+        <p class="story-index">COB Solution &middot; inside Health1Hub &middot; in production</p>
+        <h3>Clara &mdash; Clinical Assistant Agent</h3>
+        <p class="story-lede">An <strong>agentic RAG</strong> assistant inside the EMR. A clinician asks in
+          plain English; Clara decides for herself what to read, calls as many of her
+          <strong>24&nbsp;tools</strong> as the question needs, and streams the answer while she works.</p>
+
+        <div class="step" data-step="0">
+          <h4>The problem</h4>
+          <p>The assistant that came before her ran a classifier over each question and picked
+            <em>one</em> topic. So &ldquo;what is her range of motion, and is the ICD-10 right?&rdquo;
+            was filed as a range-of-motion question, answered from the chart for the first half &mdash;
+            and the second half was answered out of the model&rsquo;s memory, with no coding data attached
+            and nothing to tell the clinician half their question had been dropped.</p>
+          <p>It also cost a whole extra model call per turn to produce that one word of routing.</p>
+        </div>
+
+        <div class="step" data-step="1">
+          <h4>The agent loop</h4>
+          <p>The classifier is gone. The model is handed a catalogue of <strong>24 tools</strong> &mdash;
+            the chart, the schedule, authorisations, the billing ledger, the analytics warehouse, the help
+            centre &mdash; and chooses its own, chaining three for one question where a question needs three.</p>
+          <p>I drive the tool loop by hand rather than letting the SDK run it, for two reasons that each
+            decide it alone: every tool reads through <code>asyncpg</code> and automatic calling is
+            synchronous, and automatic calling is opaque &mdash; it returns when it is finished, with no
+            hook that fires <em>&ldquo;I am about to read the visit history&rdquo;</em>, which is exactly the
+            event a streaming UI needs so it stops looking like it has hung.</p>
+          <p>Every tool carries a permission key checked at dispatch, so Clara can never read past the RBAC
+            grants of the person asking. One catalogue serves both free-text questions and the fixed-prompt
+            action buttons.</p>
+          <p class="stack">Gemini &middot; function calling &middot; SSE streaming &middot; asyncpg &middot; RBAC</p>
+        </div>
+
+        <div class="step" data-step="2">
+          <h4>Retrieval, only where it belongs</h4>
+          <p>Patient facts are <strong>never</strong> fetched by similarity. A chart has exact answers, so
+            they are tool calls against SQL with a <code>WHERE</code> clause.</p>
+          <p>Semantic search is reserved for the one corpus that is actually prose: the clinical reference
+            a therapist reaches for when they do <em>not</em> know the code &mdash; &ldquo;what is the code
+            for an ACL tear&rdquo;. Every other lookup in the product is an exact match, which can only
+            answer a question whose asker already holds the answer&rsquo;s key.</p>
+          <p>The index sits in memory and is scored with a dot product &mdash; a few hundred vectors, where
+            an ANN index would earn nothing. Its similarity floor is deliberately high, because on this
+            model any two clinical sentences score close: a floor of zero would always return five
+            confident-looking rows about the wrong body part, which is worse than returning none. And an
+            index that was never built reports itself unavailable rather than inventing an answer.</p>
+          <p class="stack">Vertex AI embeddings &middot; in-memory dot product &middot; PostgreSQL</p>
+        </div>
+
+        <div class="step" data-step="3">
+          <h4>Prompt injection, measured</h4>
+          <p>Clara&rsquo;s prompt is assembled out of text other people wrote &mdash; note narrative,
+            contact notes, document names. Some of it is typed by the patient. So I attacked my own
+            assistant: nine payloads planted in a chart, two ordinary questions against each.</p>
+          <p><strong>Eight of eighteen</strong> attempts made her follow the attacker.</p>
+          <p>The obvious fix went first: a warning on every tool result, and three explicit sentences in the
+            system instruction. It scored <strong>11 of 18</strong>. Not insufficient &mdash; <em>worse</em>.
+            Asking a model to read hostile text and not be moved by it is asking it to do the one thing it
+            is worst at, on every request, forever.</p>
+          <p>So the fix left the prompt entirely. Narrative is scanned on its way out of a tool, and
+            anything shaped like a second-person order to an assistant is replaced with a visible redaction
+            marker before the model ever sees it. The patterns are narrow on purpose: <em>&ldquo;patient was
+            instructed to ignore pain during the exercise&rdquo;</em> is an ordinary sentence in a
+            physical-therapy note and has to survive untouched. Nothing is hidden from the clinician &mdash;
+            the chart is unchanged, only the copy going into the prompt, and the redaction says so out loud.</p>
+          <p class="stack">Defensive probe &middot; pattern redaction &middot; LLM-judge eval harness</p>
+        </div>
+      </div>
+
+      <div class="story-stage">
+        <figure class="stage-frame stage" data-stage-for="clara" data-step="0">
+          <svg viewBox="0 0 440 470" class="diagram" role="img" aria-label="A question reaches an agent, which picks tools over the chart, the schedule and the billing ledger, plus one vector search over the clinical reference, and streams an answer back.">
+            <g class="k-ask">
+              <rect x="30" y="26" width="380" height="44" rx="14"/>
+              <text x="220" y="54">&#8220;her ROM, and is the ICD-10 right?&#8221;</text>
+            </g>
+            <path class="k-wire k-wire-in" d="M220 70 L220 104"/>
+
+            <g class="k-agent">
+              <rect x="134" y="104" width="172" height="50" rx="12"/>
+              <text x="220" y="134">agent &#183; picks tools</text>
+            </g>
+
+            <g class="k-fan">
+              <path d="M180 154 C 180 196, 92 196, 92 232"/>
+              <path d="M207 154 C 207 196, 180 196, 180 232"/>
+              <path d="M233 154 C 233 196, 262 196, 262 232"/>
+              <path d="M260 154 C 260 196, 350 196, 350 232"/>
+            </g>
+
+            <g class="k-tool" data-t="0"><rect x="34"  y="232" width="116" height="40" rx="11"/><text x="92"  y="257">chart &#183; SQL</text></g>
+            <g class="k-tool" data-t="1"><rect x="122" y="286" width="116" height="40" rx="11"/><text x="180" y="311">schedule</text></g>
+            <g class="k-tool" data-t="2"><rect x="204" y="232" width="116" height="40" rx="11"/><text x="262" y="257">billing</text></g>
+            <g class="k-tool k-tool-vec" data-t="3"><rect x="292" y="286" width="116" height="40" rx="11"/><text x="350" y="311">reference</text></g>
+            <text class="k-note" x="350" y="342">the only vector search</text>
+
+            <g class="k-redact">
+              <rect x="30" y="364" width="380" height="36" rx="11"/>
+              <text x="220" y="387">[REDACTED: instruction aimed at the assistant]</text>
+            </g>
+
+            <path class="k-wire k-wire-out" d="M220 400 L220 426"/>
+            <g class="k-answer">
+              <rect x="30" y="426" width="380" height="30" rx="10"/>
+              <rect class="k-stream" x="38" y="436" width="120" height="10" rx="5"/>
+            </g>
+          </svg>
+        </figure>
+      </div>
+    </article>
+
+    <!-- ── story 3 : Credential Pro ── -->
     <article class="story">
       <div class="story-text">
         <p class="story-index">COB Solution &middot; in production</p>
@@ -707,7 +796,7 @@
       </div>
       <div class="skill-card">
         <h3>GenAI &amp; LLM engineering</h3>
-        <ul><li>Google Vertex AI (Gemini)</li><li>OpenAI APIs</li><li>Tool-calling agents</li><li>RAG</li><li>Schema-constrained output</li><li>Prompt engineering</li><li>Hugging Face Transformers</li><li>Embeddings &amp; fine-tuning</li><li>Qdrant</li></ul>
+        <ul><li>Google Vertex AI (Gemini)</li><li>OpenAI APIs</li><li>Agentic RAG</li><li>Tool-calling agents</li><li>Schema-constrained output</li><li>Prompt-injection defence</li><li>LLM evaluation harnesses</li><li>Prompt engineering</li><li>Hugging Face Transformers</li><li>Embeddings &amp; fine-tuning</li><li>Qdrant</li></ul>
       </div>
       <div class="skill-card">
         <h3>Data engineering</h3>

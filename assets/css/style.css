@@ -307,28 +307,72 @@ html[data-theme="light"] .i-moon { display: none; }
 .s-pill[data-p="1"] rect, .s-pill[data-p="1"] text { transition-delay: .12s; }
 .s-pill[data-p="2"] rect, .s-pill[data-p="2"] text { transition-delay: .24s; }
 
-/* The EMR story gained a fifth step (Clara), so every rule that lit the diagram up from
-   step 3 onward has to cover step 4 too — otherwise the schema, the links and the message
-   pills all go dark again when the reader reaches the last step. */
 .stage[data-step="1"] .s-links path,
 .stage[data-step="2"] .s-links path,
-.stage[data-step="3"] .s-links path,
-.stage[data-step="4"] .s-links path { opacity: 1; stroke: var(--accent); stroke-dasharray: none; }
+.stage[data-step="3"] .s-links path { opacity: 1; stroke: var(--accent); stroke-dasharray: none; }
 .stage[data-step="1"] .s-table rect,
 .stage[data-step="2"] .s-table rect,
-.stage[data-step="3"] .s-table rect,
-.stage[data-step="4"] .s-table rect { stroke: var(--accent); }
-.stage[data-step="4"] .s-badge { opacity: 1; fill: var(--accent-ink); }
+.stage[data-step="3"] .s-table rect { stroke: var(--accent); }
+.stage[data-step="3"] .s-badge { opacity: 1; fill: var(--accent-ink); }
 
 .stage[data-step="2"] .s-out-spine,
-.stage[data-step="3"] .s-out-spine,
-.stage[data-step="4"] .s-out-spine { stroke: var(--accent); stroke-dasharray: none; }
+.stage[data-step="3"] .s-out-spine { stroke: var(--accent); stroke-dasharray: none; }
 .stage[data-step="2"] .s-pill rect,
-.stage[data-step="3"] .s-pill rect,
-.stage[data-step="4"] .s-pill rect { opacity: 1; stroke: var(--accent); fill: var(--accent-soft); }
+.stage[data-step="3"] .s-pill rect { opacity: 1; stroke: var(--accent); fill: var(--accent-soft); }
 .stage[data-step="2"] .s-pill text,
-.stage[data-step="3"] .s-pill text,
-.stage[data-step="4"] .s-pill text { opacity: 1; fill: var(--text); }
+.stage[data-step="3"] .s-pill text { opacity: 1; fill: var(--text); }
+
+/* ── Clara: question → agent → tools → answer ───────────────────────────── */
+.k-ask rect, .k-agent rect, .k-tool rect, .k-answer > rect, .k-redact rect {
+  fill: var(--surface-2); stroke: var(--line-strong); stroke-width: 1;
+  transition: stroke .5s ease, fill .5s ease, opacity .5s ease;
+}
+.k-ask text, .k-agent text, .k-tool text {
+  font: 500 12px/1 var(--mono); fill: var(--muted); text-anchor: middle;
+  transition: fill .5s ease, opacity .5s ease;
+}
+.k-note { font: 500 10.5px/1 var(--mono); fill: var(--muted); text-anchor: middle; opacity: 0; transition: opacity .5s ease; }
+.k-redact text { font: 500 10.5px/1 var(--mono); fill: var(--muted); text-anchor: middle; }
+.k-wire, .k-fan path {
+  fill: none; stroke: var(--line-strong); stroke-width: 1.4; stroke-dasharray: 4 5;
+  transition: stroke .6s ease, opacity .6s ease;
+}
+.k-agent rect, .k-fan path, .k-tool, .k-wire-out, .k-answer { opacity: 0; transition: opacity .55s ease; }
+.k-redact { opacity: 0; transition: opacity .55s ease; }
+
+/* The question is on screen from the first step; everything downstream of it appears
+   only once the step that explains it is being read. */
+.stage[data-step="0"] .k-ask rect { stroke: var(--accent); }
+.stage[data-step="0"] .k-ask text { fill: var(--text); }
+
+.stage[data-step="1"] .k-agent rect, .stage[data-step="2"] .k-agent rect, .stage[data-step="3"] .k-agent rect,
+.stage[data-step="1"] .k-fan path,  .stage[data-step="2"] .k-fan path,  .stage[data-step="3"] .k-fan path,
+.stage[data-step="1"] .k-tool,      .stage[data-step="2"] .k-tool,      .stage[data-step="3"] .k-tool,
+.stage[data-step="1"] .k-wire-out,  .stage[data-step="2"] .k-wire-out,  .stage[data-step="3"] .k-wire-out,
+.stage[data-step="1"] .k-answer,    .stage[data-step="2"] .k-answer,    .stage[data-step="3"] .k-answer { opacity: 1; }
+
+.stage[data-step="1"] .k-wire, .stage[data-step="2"] .k-wire, .stage[data-step="3"] .k-wire,
+.stage[data-step="1"] .k-fan path, .stage[data-step="2"] .k-fan path, .stage[data-step="3"] .k-fan path {
+  stroke: var(--accent); stroke-dasharray: none;
+}
+.stage[data-step="1"] .k-agent rect, .stage[data-step="2"] .k-agent rect, .stage[data-step="3"] .k-agent rect { stroke: var(--accent); fill: var(--accent-soft); }
+.stage[data-step="1"] .k-agent text, .stage[data-step="2"] .k-agent text, .stage[data-step="3"] .k-agent text { fill: var(--text); }
+.stage[data-step="1"] .k-tool text, .stage[data-step="2"] .k-tool text, .stage[data-step="3"] .k-tool text { fill: var(--text); }
+
+/* Step 2 is the one that argues patient data is SQL and only the reference is a vector,
+   so that pill alone takes the accent and the caption under it appears. */
+.stage[data-step="2"] .k-tool-vec rect, .stage[data-step="3"] .k-tool-vec rect { stroke: var(--accent); fill: var(--accent-soft); }
+.stage[data-step="2"] .k-note, .stage[data-step="3"] .k-note { opacity: 1; }
+
+.stage[data-step="3"] .k-redact { opacity: 1; }
+.stage[data-step="3"] .k-redact rect { stroke: var(--accent); stroke-dasharray: 5 4; }
+
+.k-stream { fill: var(--accent); opacity: .85; }
+.stage[data-step="1"] .k-stream, .stage[data-step="2"] .k-stream, .stage[data-step="3"] .k-stream {
+  animation: stream 2.2s ease-in-out infinite;
+}
+@keyframes stream { 0%, 100% { width: 60px; } 50% { width: 300px; } }
+@media (prefers-reduced-motion: reduce) { .k-stream { animation: none; width: 300px; } }
 
 .c-doc > rect   { fill: var(--surface-2); stroke: var(--line-strong); stroke-width: 1; }
 .c-lines rect   { fill: var(--line-strong); opacity: .45; transition: fill .4s ease, opacity .4s ease; }
