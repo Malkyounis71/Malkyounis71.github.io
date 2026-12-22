@@ -307,20 +307,28 @@ html[data-theme="light"] .i-moon { display: none; }
 .s-pill[data-p="1"] rect, .s-pill[data-p="1"] text { transition-delay: .12s; }
 .s-pill[data-p="2"] rect, .s-pill[data-p="2"] text { transition-delay: .24s; }
 
+/* The EMR story gained a fifth step (Clara), so every rule that lit the diagram up from
+   step 3 onward has to cover step 4 too — otherwise the schema, the links and the message
+   pills all go dark again when the reader reaches the last step. */
 .stage[data-step="1"] .s-links path,
 .stage[data-step="2"] .s-links path,
-.stage[data-step="3"] .s-links path { opacity: 1; stroke: var(--accent); stroke-dasharray: none; }
+.stage[data-step="3"] .s-links path,
+.stage[data-step="4"] .s-links path { opacity: 1; stroke: var(--accent); stroke-dasharray: none; }
 .stage[data-step="1"] .s-table rect,
 .stage[data-step="2"] .s-table rect,
-.stage[data-step="3"] .s-table rect { stroke: var(--accent); }
-.stage[data-step="3"] .s-badge { opacity: 1; fill: var(--accent-ink); }
+.stage[data-step="3"] .s-table rect,
+.stage[data-step="4"] .s-table rect { stroke: var(--accent); }
+.stage[data-step="4"] .s-badge { opacity: 1; fill: var(--accent-ink); }
 
 .stage[data-step="2"] .s-out-spine,
-.stage[data-step="3"] .s-out-spine { stroke: var(--accent); stroke-dasharray: none; }
+.stage[data-step="3"] .s-out-spine,
+.stage[data-step="4"] .s-out-spine { stroke: var(--accent); stroke-dasharray: none; }
 .stage[data-step="2"] .s-pill rect,
-.stage[data-step="3"] .s-pill rect { opacity: 1; stroke: var(--accent); fill: var(--accent-soft); }
+.stage[data-step="3"] .s-pill rect,
+.stage[data-step="4"] .s-pill rect { opacity: 1; stroke: var(--accent); fill: var(--accent-soft); }
 .stage[data-step="2"] .s-pill text,
-.stage[data-step="3"] .s-pill text { opacity: 1; fill: var(--text); }
+.stage[data-step="3"] .s-pill text,
+.stage[data-step="4"] .s-pill text { opacity: 1; fill: var(--text); }
 
 .c-doc > rect   { fill: var(--surface-2); stroke: var(--line-strong); stroke-width: 1; }
 .c-lines rect   { fill: var(--line-strong); opacity: .45; transition: fill .4s ease, opacity .4s ease; }

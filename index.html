@@ -83,8 +83,8 @@
 
     <div class="hero-row">
       <p class="lead"><strong>I turn business problems into AI systems that save money, time and the
-        hours people lose doing work a machine should be doing.</strong> Three and a half years of it
-        &mdash; models watching a live production line, image-editing APIs in Sofia, and for the last
+        hours people lose doing work a machine should be doing.</strong> Models watching a live
+        production line, retrieval-augmented assistants, image-editing APIs in Sofia, and for the last
         year two healthcare platforms in production: a multi-tenant EMR carrying 36 clinics, and a
         credentialing system that reads regulatory paperwork by machine.</p>
       <div class="btn-row">
@@ -150,7 +150,7 @@
 <!-- ───────────────────────────────── stats ───────────────────────────────── -->
 <section class="stats" aria-label="At a glance">
   <div class="container stats-grid">
-    <div class="stat"><span class="stat-n" data-count="3.5" data-suffix="+" data-decimals="1">3.5+</span><span class="stat-l">years building AI systems</span></div>
+    <div class="stat"><span class="stat-n" data-count="8">8</span><span class="stat-l">AI systems live in production</span></div>
     <div class="stat"><span class="stat-n" data-count="36">36</span><span class="stat-l">clinics live on the EMR</span></div>
     <div class="stat"><span class="stat-n" data-count="1.4" data-suffix="M+" data-decimals="1">1.4M+</span><span class="stat-l">clinical records migrated</span></div>
     <div class="stat"><span class="stat-n" data-count="42">42</span><span class="stat-l">analytics reports shipped</span></div>
@@ -205,7 +205,7 @@
     <article class="story">
       <div class="story-text">
         <p class="story-index">COB Solution &middot; in production</p>
-        <h3>EMR Platform</h3>
+        <h3>Health1Hub</h3>
         <p class="story-lede">A <strong>multi-tenant</strong> electronic medical record. Its anchor client is
           <strong>PT of the City</strong>, a US physical-therapy group of 36 clinics &mdash; all 36 now live on it
           and running their day in it &mdash; and it carries other client organisations on the same platform,
@@ -253,6 +253,30 @@
         </div>
 
         <div class="step" data-step="3">
+          <h4>Clara, the clinical assistant</h4>
+          <p>A clinician asks in plain English and <strong>Clara</strong> decides for herself what to read:
+            twenty-four tools over the chart, the schedule, authorisations, billing and the analytics
+            warehouse, chained as many as one question needs, streaming the answer while she works. She
+            replaced a classifier that could route a question to exactly one topic &mdash; so &ldquo;what is
+            his range of motion, and is the ICD-10 right?&rdquo; used to answer the first half and quietly
+            drop the second.</p>
+          <p>Patient facts are never retrieved by similarity. They are tool calls against SQL, because a
+            chart has exact answers. <strong>Semantic search is kept for the one corpus that is prose</strong>:
+            the clinical reference a therapist reaches for when they do <em>not</em> know the code. Its
+            similarity floor is set so a near miss returns nothing rather than five confident rows about the
+            wrong joint, and an index that was never built says so instead of inventing an answer.</p>
+          <p>Every tool carries a permission key checked at dispatch, so Clara can never read past the grants
+            of the person asking.</p>
+          <p>And she reads text other people wrote. I planted hostile instructions in a chart and asked
+            ordinary questions: <strong>eight times out of eighteen</strong> she followed the attacker.
+            Hardening the prompt made it <em>worse</em>. So the fix left the prompt &mdash; narrative is
+            scanned on its way out of a tool, anything shaped like an order to an assistant is swapped for a
+            visible redaction marker, and the clinician is told it happened. The chart itself is never
+            altered.</p>
+          <p class="stack">Gemini &middot; function calling &middot; SSE &middot; Vertex AI embeddings &middot; asyncpg &middot; RBAC</p>
+        </div>
+
+        <div class="step" data-step="4">
           <h4>What changed</h4>
           <ul class="impact">
             <li><span class="impact-n">36</span><span>clinics live, with 88 payers and 1,149 staff accounts carried into the go-live database</span></li>
@@ -583,6 +607,11 @@
     <h2 data-reveal>More work</h2>
     <div class="rows">
       <div class="row">
+        <div class="row-a"><strong>EcoVision &mdash; recycling sorter</strong><small>Mobica &middot; 02/2025 &ndash; 07/2025</small></div>
+        <div class="row-b">Classifies an item before the machine processes it: recyclables sorted automatically, and a fail-safe entry camera that spots a phone or a piece of electronics and stops the line before the sorting mechanism jams. Runs on a Raspberry&nbsp;Pi&nbsp;5 at the machine, answering on an LCD and a buzzer.</div>
+        <div class="row-c">Edge AI &middot; Raspberry Pi 5 &middot; custom dataset &middot; OpenCV</div>
+      </div>
+      <div class="row">
         <div class="row-a"><strong>Forklift safety system</strong><small>Mobica &mdash; deployed on the factory floor</small></div>
         <div class="row-b">Real-time detection of a person within three metres of a moving forklift, triggering an alarm before the operator sees them.</div>
         <div class="row-c">YOLOv8 &middot; depth cameras &middot; OpenCV</div>
@@ -670,7 +699,7 @@
     <div class="skills-grid">
       <div class="skill-card">
         <h3>Languages</h3>
-        <ul><li>Python</li><li>SQL</li><li>PL/SQL</li><li>JavaScript</li></ul>
+        <ul><li>Python</li><li>SQL</li><li>PL/SQL</li></ul>
       </div>
       <div class="skill-card">
         <h3>Backend &amp; APIs</h3>
